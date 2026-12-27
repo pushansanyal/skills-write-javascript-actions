@@ -1,0 +1,19 @@
+name: Joke Action
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  joke:
+    if: startsWith(github.event.comment.body, '/joke')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch joke
+        id: joke
+        uses: ./
+      - name: Show joke
+        env:
+          JOKE: ${{ steps.joke.outputs.joke }}
+        run: printf '%s\n' "$JOKE"
