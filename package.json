@@ -1,0 +1,17 @@
+{
+  "name": "skills-write-javascript-actions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Skills JavaScript Actions exercise",
+  "scripts": {
+    "build": "ncc build src/main.js -o dist",
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "@vercel/ncc": "0.45.1",
+    "request": "2.88.2",
+    "request-promise": "4.2.6"
+  }
+}
